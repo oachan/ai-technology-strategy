@@ -1,6 +1,6 @@
 # 架構與責任邊界
 
-2026-12-25 改版，2026-12-26 確認主要設計。以 Harness² 為主要引擎，WikiSkill 為額外擴充。下文以「已定案、提案、待決、現況」標示狀態。SDK 現況依 2026-12-26 工作目錄查證，費用與執行限制、白名單、驗證集選候選與採用門檻已實作但尚未 commit。尚未實作的部分不代表現有能力。
+2026-12-25 改版，2026-12-26 確認主要設計。以 Harness² 為主要引擎，WikiSkill 為額外擴充。下文以「已定案、提案、待決、現況」標示狀態。SDK 現況依 2026-12-26 工作目錄查證，費用與執行限制、白名單、驗證集選候選與採用門檻已實作，並於 2026-12-28 隨 SDK 的 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。尚未實作的部分不代表現有能力。
 
 [開啟架構圖（HTML）](architecture.html)，圖中標示實作進度與待決的數值。內容以本文為準。
 
@@ -70,13 +70,13 @@
 
 ### 以 Harness² 為主帶來的設計要求
 
-第 2、3 項已定案，第 1、4 項為提案，第 5 項待確認。
+第 2、3、5 項已定案，第 1、4 項為提案。
 
 1. **不把評分傳進原生選擇。** Harness² 會攔截帶有評分器判定標記的內容，這是防止洩漏的設計。評分留在控制層，在原生流程結束後使用。
 2. **由控制層決定是否保留原版。** Harness² 一定會從候選中選出一個，原生選擇結果不能代表改善。k=1 時只有一個候選，會略過比較直接採用。
 3. **先選出一個候選再驗收。** 多個訓練任務會產生多個候選，每個都從同一份原版開始修改。控制層用驗證集比較它們，全都未勝過原版時就停止。現況已實作，兩套引擎共用同一套比較。內容與原版相同或重複的候選不會重跑。
 4. **用量隨訓練任務數成長。** 單一模式下，每個訓練任務約需 4k 次試跑與 3k 次修改，另加選擇、反思與重試。先用少量訓練任務和 k=1 量測，再決定規模。
-5. **是否讓 editor 知道訓練題錯在哪裡（待確認）。** 查證結果是會偏離 Harness² 的原設計。上游說明其方法[不使用標準答案的回饋](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md)，[提示內容](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/core/prompts.py)也告訴 editor 沒有評分或答案，並要求不要猜測評分標準。程式另會[攔截部分評分結果的標記](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/core/context.py)。建議第一版不提供，維持原設計。不論結果如何，驗證集與保留集的結果都不給 editor。
+5. **第一版不讓 editor 知道訓練題錯在哪裡（已定案）。** 查證結果是提供這項資訊會偏離 Harness² 的原設計。上游說明其方法[不使用標準答案的回饋](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md)，[提示內容](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/core/prompts.py)也告訴 editor 沒有評分或答案，並要求不要猜測評分標準。程式另會[攔截部分評分結果的標記](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/core/context.py)。因此第一版維持原設計。驗證集與保留集的結果都不給 editor。
 
 ## 可修改範圍
 
