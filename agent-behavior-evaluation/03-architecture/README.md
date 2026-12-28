@@ -53,7 +53,7 @@
 - `score` 只由判定換算，不能反過來決定判定。`success` 為 `null` 時，Auto-Tuning 的採用門檻會列為未定並擋下採用。這時 `score` 的 0 仍會拉低平均分數，也可能被列為退化，判讀時以 `success` 為準。
 - `quality` 與 `behavior` 只放可比較的計數或布林值，例如轉錯的連結數。無法計算時省略該欄，不能填 0。
 
-以上依 2026-12-26 工作目錄的 SDK 查證，相關程式尚未 commit。
+以上依 2026-12-26 工作目錄的 SDK 查證，相關程式已於 2026-12-28 隨 SDK 的 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
 
 ### 連結轉換的規則與證據需求
 
