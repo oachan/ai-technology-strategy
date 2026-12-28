@@ -15,7 +15,7 @@
 
 **兩個聚合問題**　[Experience Aggregation](06-research/lesson-aggregation.md) 比較多次實踐，找出單次反思可能漏掉的條件。Lesson Aggregation 比較已萃取的建議，決定哪些能合併、哪些應保留分歧。兩者能否提升任務能力，交由 [E003](05-experiments/003-aggregation.md) 驗證。
 
-目前處於設計階段。先用 E001 檢查三個提交管道能否保留原始經驗並正確撤回，確認 KP 的 KLIP 參考實作還需補足哪些功能。長期要驗證累積的經驗能否讓新任務做得更好，或降低達到相同表現的總成本。
+目前處於設計階段。[契約核對](06-research/contract-mapping.md)已完成，三個管道都還不能直接接入。補上阻擋項目後，用 E001 檢查三個提交管道能否保留原始經驗並正確撤回，確認 KP 的 KLIP 參考實作還需補足哪些功能。長期要驗證累積的經驗能否讓新任務做得更好，或降低達到相同表現的總成本。
 
 | 章節 | 閱讀重點 |
 | --- | --- |
@@ -24,6 +24,6 @@
 | [03 架構](03-architecture/README.md) | 經驗依據與提交管道、生命週期與供應規則 |
 | [04 計畫](04-plan/README.md) | 實作順序與待決事項 |
 | [05 實驗](05-experiments/README.md) | E001 驗證管理流程，E003 比較聚合方法，E002 驗證跨輪次學習 |
-| [06 方法調查](06-research/README.md) | 如何形成、聚合及驗證 Lesson？ |
+| [06 方法調查](06-research/README.md) | 如何形成、聚合及驗證 Lesson？三個管道還缺什麼？ |
 
 [返回策略首頁](../README.md)

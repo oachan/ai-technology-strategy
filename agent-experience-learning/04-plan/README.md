@@ -2,8 +2,8 @@
 
 Registry 由 KP 管理。首批提交管道為 KP、Auto-Tuning 與 Agent Evaluation。
 
-1. **核對契約**　從三個提交管道各取一份樣本，對照 KLIP 欄位、原始來源身分與權限。缺少實際入口時標記模擬資料，記錄正式接入缺口。
-2. **驗證管理流程**　用 [E001](../05-experiments/001-lifecycle.md) 驗證去重、反證、Workspace 隔離、App 獨立採用與撤回。優先測試 KP 參考實作，記錄需要擴充的部分，區分契約缺口與實作缺口。
+1. **核對契約**　從三個提交管道各取一份樣本，對照 KLIP 欄位、原始來源身分與權限。缺少實際入口時標記模擬資料，記錄正式接入缺口。2026-12-28 已完成，見[欄位對照與缺口清單](../06-research/contract-mapping.md)。
+2. **驗證管理流程**　用 [E001](../05-experiments/001-lifecycle.md) 驗證去重、反證、Workspace 隔離、App 獨立採用與撤回。優先測試 KP 參考實作，記錄需要擴充的部分，區分契約缺口與實作缺口。開跑前先處理契約核對列出的 [G1 至 G4](../06-research/contract-mapping.md#阻擋-e001)。
 3. **驗證學習效果**　將核准版本交給 [Auto-Tuning E001](../../agent-auto-tuning/05-experiments/001-lesson-transfer.md) 做保留集比較。另以原生建議對照修訂版，量測提煉的額外收益。
 4. **比較聚合時機**　建議用 [E003](../05-experiments/003-aggregation.md) 分別測量萃取前後聚合的收益，再選定跨輪次比較基準。
 5. **驗證持續學習能力**　執行 [E002](../05-experiments/002-learning-loop.md)。先測一種方法變更，再用下一批新任務複驗。若只在舊案例進步，保留局部修訂，暫緩推廣方法。

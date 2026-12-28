@@ -1,6 +1,6 @@
 # E001｜跨來源 Lesson 生命週期
 
-狀態為提案，尚未執行。以帳務淨額為任務，在同一 Workspace、同一 Project 下設置 App A、B，另在第二個 Workspace 設置未獲來源授權的 App C。以下為預期結果。
+狀態為提案，尚未執行。開跑前須先處理[契約核對的 G1 至 G4](../06-research/contract-mapping.md#阻擋-e001)。以帳務淨額為任務，在同一 Workspace、同一 Project 下設置 App A、B，另在第二個 Workspace 設置未獲來源授權的 App C。以下為預期結果。
 
 **前置驗收**　分別單獨提交一份淨額規範與一條無實例的模型建議。前者可保留為判準，後者列為假設。兩者均須留下處理理由，且建立零筆 LessonRevision。模擬資料只用於測試流程，不作為真實成效證據。
 
