@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto-Tuning 架構圖</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3f0);--soft:light-dark(#4b4b48,#c3c3bd);--plane:light-dark(#ececea,#2b2b29);--box:light-dark(#fff,#1a1a19);--rule:light-dark(#b9b9b4,#5a5a56)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 16px 48px}
+h1{font-size:32px;line-height:1.2;font-weight:600;margin:0 0 8px}
+h2{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px;max-width:42em}a{color:inherit}
+section{padding-top:20px;margin-top:24px;border-top:1px solid var(--rule)}
+ul{margin:0;padding-left:1.2em}li{margin-bottom:6px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:16px 0;font-size:14px}
+.key li{display:flex;align-items:center;gap:7px;margin:0}
+.key b{font-weight:500;padding:0 6px;border-radius:3px;border:1px solid var(--ink)}
+.key .k3{background:#ffe600;color:#111;border-color:#ffe600}
+.key i{width:28px;height:16px;border:1.5px solid var(--ink);border-radius:3px}.key .d{border-style:dashed}.key .c{background:var(--ink)}
+figure{margin:0}svg{display:block;width:100%;max-width:480px;height:auto;margin:auto}
+figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
+@media(min-width:900px){main{padding-top:48px}.cols{display:grid;grid-template-columns:480px 1fr;gap:64px}.side section:first-child{margin-top:0}}
+/* 圖內樣式 */
+svg text{fill:var(--ink);font-size:13px}svg .t{font-size:15px;font-weight:600}svg .h{font-size:18px;font-weight:600}
+.b{fill:var(--box);stroke:var(--ink);stroke-width:1.3}.dash{stroke-dasharray:5 4}.ctl{fill:var(--plane)}
+.a{fill:none;stroke:var(--ink);stroke-width:1.3}.r{stroke:var(--rule)}.hd{fill:var(--ink)}
+.chk{fill:var(--ink)}svg .ct{fill:var(--bg)}
+.p3{fill:#ffe600}svg .p3t{fill:#111}
+</style>
+</head>
+<body>
+<main>
+<h1>Auto-Tuning 架構圖</h1>
+<p>引擎只負責產生候選。能不能採用由控制層與獨立評估器把關，最後由人決定。以下設計已定案，黃色標出還有數值待決的部分。</p>
+<ul class="key" aria-label="圖例">
+<li><b class="k3">待決</b></li>
+<li><i></i>現有程式已做到</li><li><i class="d"></i>尚未完整實作</li><li><i class="c"></i>白名單檢查（已有）</li>
+</ul>
+<div class="cols">
+<figure>
+<svg viewBox="0 0 360 1660" role="img" aria-label="Auto-Tuning 一輪的流程：人工確認的失敗案例通過抽測後進入，原版在訓練題全對就停止。控制層把輸入交給引擎產生候選，用驗證集比較後凍結一個，獨立評估器在保留集驗收，未通過就擋下由人確認，通過後由人採用。人指定的經驗版本回到下一輪輸入。">
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="hd"/></marker></defs>
+<rect x="4" y="8" width="332" height="56" rx="4" class="b dash "/>
+<text x="16" y="31" class="t" text-anchor="start">Agent 執行後整理 Trace</text>
+<text x="328" y="31" class="s" text-anchor="end">串接待驗證</text>
+<text x="16" y="52" class="s" text-anchor="start">保留來源、步驟與缺漏資訊</text>
+<path d="M83 64V88" class="a" marker-end="url(#h)"/>
+<path d="M257 64V88" class="a" marker-end="url(#h)"/>
+<rect x="4" y="90" width="158" height="56" rx="4" class="b dash "/>
+<text x="16" y="113" class="t" text-anchor="start">Evaluation</text>
+<text x="16" y="134" class="s" text-anchor="start">產生品質判斷</text>
+<rect x="178" y="90" width="158" height="56" rx="4" class="b dash "/>
+<text x="190" y="113" class="t" text-anchor="start">Knowledge</text>
+<text x="190" y="134" class="s" text-anchor="start">整理可重用案例</text>
+<path d="M83 146V168" class="a" marker-end="url(#h)"/>
+<text x="91" y="162" class="s" text-anchor="start">問題</text>
+<path d="M257 146V248" class="a" marker-end="url(#h)"/>
+<text x="265" y="162" class="s" text-anchor="start">經驗</text>
+<rect x="4" y="170" width="236" height="56" rx="4" class="b dash "/>
+<text x="16" y="193" class="t" text-anchor="start">失敗案例通過抽測</text>
+<text x="232" y="193" class="s" text-anchor="end">未實作</text>
+<text x="16" y="214" class="s" text-anchor="start">人工確認後才進入</text>
+<path d="M83 226V248" class="a" marker-end="url(#h)"/>
+<rect x="4" y="250" width="332" height="867" rx="6" class="ctl"/>
+<text x="16" y="276" class="h" text-anchor="start">控制層</text>
+<text x="16" y="298" class="s" text-anchor="start">管切分、預算、版本、比較與門檻</text>
+<text x="16" y="317" class="s" text-anchor="start">每輪費用上限 US$50，不足就停止</text>
+<rect x="16" y="332" width="308" height="75" rx="4" class="b dash "/>
+<text x="28" y="355" class="t" text-anchor="start">本輪輸入</text>
+<text x="316" y="355" class="s" text-anchor="end">部分已有</text>
+<text x="28" y="376" class="s" text-anchor="start">初始 Harness、訓練任務、editor、</text>
+<text x="28" y="395" class="s" text-anchor="start">預算、核准的經驗版本</text>
+<path d="M170 407V427" class="a" marker-end="url(#h)"/>
+<rect x="16" y="429" width="308" height="56" rx="4" class="b dash "/>
+<text x="28" y="452" class="t" text-anchor="start">原版先跑訓練題</text>
+<text x="316" y="452" class="s" text-anchor="end">未實作</text>
+<text x="28" y="473" class="s" text-anchor="start">全對就停止，分數不給引擎</text>
+<path d="M170 485V505" class="a" marker-end="url(#h)"/>
+<rect x="16" y="507" width="308" height="324" rx="4" class="b eng"/>
+<text x="28" y="532" class="t" text-anchor="start">主要引擎 Harness²</text>
+<text x="312" y="532" class="s" text-anchor="end">已有</text>
+<rect x="52" y="549" width="260" height="56" rx="4" class="b "/>
+<text x="64" y="572" class="t" text-anchor="start">editor 提出修改</text>
+<text x="304" y="572" class="s" text-anchor="end">已有</text>
+<text x="64" y="593" class="s" text-anchor="start">看不到評分</text>
+<path d="M182 605V625" class="a" marker-end="url(#h)"/>
+<rect x="52" y="627" width="260" height="30" class="chk"/>
+<text x="64" y="647" class="ct" text-anchor="start">白名單檢查 ①</text>
+<text x="300" y="647" class="ct" text-anchor="end">執行前</text>
+<path d="M182 657V677" class="a" marker-end="url(#h)"/>
+<rect x="52" y="679" width="260" height="56" rx="4" class="b "/>
+<text x="64" y="702" class="t" text-anchor="start">用訓練集試跑</text>
+<text x="304" y="702" class="s" text-anchor="end">已有</text>
+<text x="64" y="723" class="s" text-anchor="start">引擎只讀得到訓練集</text>
+<path d="M52 707H36V577H50" class="a" marker-end="url(#h)"/>
+<text x="28" y="757" class="s" text-anchor="start">執行紀錄送回 editor，反覆修改</text>
+<path d="M16 771H324" class="r"/>
+<text x="28" y="795" class="t" text-anchor="start">額外擴充 WikiSkill</text>
+<text x="312" y="795" class="s" text-anchor="end">已有</text>
+<text x="28" y="816" class="s" text-anchor="start">只改單一 SKILL.md，共用同一份契約</text>
+<path d="M170 831V855" class="a" marker-end="url(#h)"/>
+<rect x="16" y="857" width="308" height="56" rx="4" class="b "/>
+<text x="28" y="880" class="t" text-anchor="start">多個候選</text>
+<text x="316" y="880" class="s" text-anchor="end">已有</text>
+<text x="28" y="901" class="s" text-anchor="start">各在隔離目錄，附差異與紀錄</text>
+<path d="M170 913V933" class="a" marker-end="url(#h)"/>
+<rect x="16" y="935" width="308" height="30" class="chk"/>
+<text x="28" y="955" class="ct" text-anchor="start">白名單檢查 ②</text>
+<text x="312" y="955" class="ct" text-anchor="end">比較與驗收前</text>
+<path d="M170 965V985" class="a" marker-end="url(#h)"/>
+<rect x="16" y="987" width="308" height="56" rx="4" class="b "/>
+<text x="28" y="1010" class="t" text-anchor="start">用驗證集比較候選與原版</text>
+<text x="316" y="1010" class="s" text-anchor="end">已有</text>
+<text x="28" y="1031" class="s" text-anchor="start">全都未勝過原版就停止</text>
+<path d="M170 1043V1067" class="a" marker-end="url(#h)"/>
+<rect x="16" y="1069" width="308" height="36" rx="4" class="b "/>
+<text x="28" y="1092" class="t" text-anchor="start">凍結一個候選</text>
+<text x="316" y="1092" class="s" text-anchor="end">已有</text>
+<path d="M170 1117V1153" class="a" marker-end="url(#h)"/>
+<text x="180" y="1140" class="s" text-anchor="start">原版與凍結的候選</text>
+<rect x="4" y="1155" width="332" height="75" rx="4" class="b "/>
+<text x="16" y="1178" class="t" text-anchor="start">獨立評估器</text>
+<text x="328" y="1178" class="s" text-anchor="end">已有</text>
+<text x="16" y="1199" class="s" text-anchor="start">在保留集重跑原版與候選</text>
+<text x="16" y="1218" class="s" text-anchor="start">每次使用保留集都留下紀錄</text>
+<path d="M170 1230V1254" class="a" marker-end="url(#h)"/>
+<rect x="4" y="1256" width="332" height="56" rx="4" class="b "/>
+<text x="16" y="1279" class="t" text-anchor="start">採用門檻</text>
+<rect x="264" y="1264" width="64" height="20" rx="3" class="p3"/>
+<text x="296.0" y="1279" class="p3t" text-anchor="middle">部分待決</text>
+<text x="258" y="1279" class="s" text-anchor="end">已有</text>
+<text x="16" y="1300" class="s" text-anchor="start">依執行前登記的條件判定</text>
+<path d="M118 1312V1348" class="a" marker-end="url(#h)"/>
+<text x="108" y="1335" class="s" text-anchor="end">未通過</text>
+<path d="M257 1312V1348" class="a" marker-end="url(#h)"/>
+<text x="267" y="1335" class="s" text-anchor="start">通過</text>
+<rect x="4" y="1350" width="158" height="100" rx="4" class="b"/>
+<text x="16" y="1373" class="t" text-anchor="start">擋下</text>
+<text x="16" y="1397" class="s" text-anchor="start">由人介入確認</text>
+<text x="16" y="1417" class="s" text-anchor="start">未定也擋下</text>
+<text x="16" y="1437" class="s" text-anchor="start">不能強制採用</text>
+<text x="150" y="1373" class="s" text-anchor="end">已有</text>
+<rect x="178" y="1350" width="158" height="30" class="chk"/>
+<text x="190" y="1370" class="ct" text-anchor="start">白名單檢查 ③</text>
+<path d="M257 1380V1404" class="a" marker-end="url(#h)"/>
+<text x="267" y="1397" class="s" text-anchor="start">採用前</text>
+<rect x="178" y="1406" width="158" height="82" rx="4" class="b"/>
+<text x="190" y="1429" class="t" text-anchor="start">人執行 apply</text>
+<text x="190" y="1453" class="s" text-anchor="start">留收據與備份</text>
+<text x="190" y="1473" class="s" text-anchor="start">已有</text>
+<path d="M16 1450V1512" class="a" marker-end="url(#h)"/>
+<path d="M257 1488V1512" class="a" marker-end="url(#h)"/>
+<rect x="4" y="1514" width="332" height="56" rx="4" class="b dash "/>
+<text x="16" y="1537" class="t" text-anchor="start">決策回連實驗紀錄</text>
+<text x="328" y="1537" class="s" text-anchor="end">部分已有</text>
+<text x="16" y="1558" class="s" text-anchor="start">留存門檻判定與人的決定</text>
+<path d="M170 1570V1594" class="a" marker-end="url(#h)"/>
+<rect x="4" y="1596" width="332" height="56" rx="4" class="b dash "/>
+<text x="16" y="1619" class="t" text-anchor="start">人指定已審閱的經驗版本</text>
+<text x="328" y="1619" class="s" text-anchor="end">未實作</text>
+<text x="16" y="1640" class="s" text-anchor="start">不自動帶入下一輪</text>
+<path d="M336 1624H350V370H326" class="a" marker-end="url(#h)"/>
+</svg>
+<figcaption>一輪調校的目標流程，由上往下讀。右側的線是人工核准的經驗回到下一輪。</figcaption>
+</figure>
+<div class="side">
+<section>
+<h2>第一版能改什麼</h2>
+<dl>
+<dt>禁止修改程式碼</dt><dd><code>scripts/</code>、Skill 內的 <code>scripts/</code>、hooks 設定檔、<code>plugin/</code></dd>
+<dt>開放指令與工具說明</dt><dd><code>systemprompt.md</code>、<code>guardrails.md</code>、<code>LongTermMEMORY.md</code>、<code>SKILL.md</code>、<code>AGENT.md</code>、<code>tool_guidance.md</code></dd>
+<dt>參數不開放，之後再討論</dt><dd>開放前須先定義檔案、允許的欄位與數值範圍</dd>
+</dl>
+<p>白名單以外的檔案必須與原版完全相同。三次檢查用同一套規則，違規不能由人放行。</p>
+</section>
+<section>
+<h2>三份資料各有用途</h2>
+<dl>
+<dt>訓練集</dt><dd>引擎與 editor 用來試跑和修改。原版全對就停止。</dd>
+<dt>驗證集</dt><dd>控制層用來選出一個候選，或保留原版。</dd>
+<dt>保留集</dt><dd>評估器只用來驗收凍結的候選。引擎、editor 與執行中的 Agent 都不能取得答案。</dd>
+</dl>
+</section>
+<section>
+<h2>目前程式還擋不住的事</h2>
+<ul>
+<li>原版在訓練題全對時，仍會跑完整個搜尋。</li>
+<li>原版失敗率是否達到 30%，要由人確認。</li>
+<li>費用上限與可讀目錄要在設定檔中開啟，未設定時只顯示警告。</li>
+<li>網路與本機帳號權限沒有限制，不能視為完整沙箱。</li>
+<li>保留集跨輪重複使用時只會提醒，是否換新由人決定。</li>
+</ul>
+</section>
+<section>
+<h2>什麼任務可以進入調校</h2>
+<ul>
+<li>同類錯誤重複出現，且原因在指令或工具說明。寫固定程式就能解決的不調校。</li>
+<li>先用當時的指令、輸入和模型抽測，確認會失敗。</li>
+<li>也收集隨機的一般案例，包含成功的，用來估計失敗率與發現退化。</li>
+<li>敏感內容先遮蔽，經人工確認後才進入。</li>
+</ul>
+</section>
+<section>
+<h2>第一輪實驗</h2>
+<dl>
+<dt>任務</dt><dd>待選，須來自真實失敗案例。Notion 連結轉換改為流程範例。</dd>
+<dt>模型與費用</dt><dd>Sonnet 5.6，每輪上限 US$50。跑分時間由 Guan 另行安排。</dd>
+<dt>門檻</dt><dd>原版失敗率至少 30% 才開始調校。其餘已定案的數值以 Notion 任務訂定：40 頁保留題至少多對 6 頁，沒有新增誤轉或內容遺失，且不輸給人工寫的一句規則。換任務時須重新確認。</dd>
+<dt>待決</dt><dd>配對檢定、驗證集與每頁費用的門檻，以及 US$50 內的跑法。</dd>
+<dt>已定案</dt><dd>第一版不讓 editor 知道訓練題錯在哪裡，維持 Harness² 的原設計。</dd>
+</dl>
+</section>
+<section>
+<p>本圖輔助閱讀，內容以<a href="README.md">架構與責任邊界</a>為準。狀態更新於 2026-12-28。</p>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>

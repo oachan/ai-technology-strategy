@@ -1,6 +1,10 @@
 # E001｜累積經驗能否改善未見任務？
 
-狀態為提案，尚未執行。先選一套能控制知識快照的引擎。
+狀態為提案，尚未執行。對應第三階段。以 Harness² 為主要引擎，須先能載入指定版本的經驗，也能關閉載入。
+
+**執行前檢查**　Harness² 目前每輪從空白經驗庫開始，預先放入的條目會被清除，因此尚不能執行 C 組。做法見[經驗回流](../03-architecture/README.md#經驗回流)。只有人工指定且已審閱的版本能進入 C 組。
+
+若改用 WikiSkill 擴充，目前 [WikiSkill Adapter](https://github.com/oachan/agent-auto-tuning-sdk/blob/1f0d06d4fcfac0e0e2ab9337f8c2423855519644/agent_auto_tuning/engines/wikiskill_adapter.py#L42) 會用歷史 Trace 取代首輪部分訓練執行。這會改變資料來源和成本。B、C 須採用相同的訓練執行方式，只有 C 額外載入指定版本的經驗。
 
 | 組別 | 起點與處理 |
 | --- | --- |
