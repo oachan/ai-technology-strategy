@@ -12,12 +12,12 @@
 | 原版在訓練題全對就停止 | 照常完成搜尋 | 節省費用。可能錯過訓練題沒有涵蓋的問題 | 停止後仍常在其他題目發現失敗 |
 | Notion 連結轉換改為流程範例 | 當作第一個正式任務 | 已完成的評分器與接法可繼續用於測試。第一個正式任務要重新選 | 收到符合進入條件的連結轉換失敗案例 |
 
-**待確認**　是否讓 editor 知道訓練題錯在哪裡。查證後確認會偏離 Harness² 的原設計，建議第一版不提供。
+**已定案（2026-12-28 更新）**　第一版不讓 editor 知道訓練題錯在哪裡。查證後確認提供這項資訊會偏離 Harness² 的原設計。
 
 **接下來**
 
-- [x] 用驗證集選候選，尚未 commit。
-- [x] 採用門檻與保留集使用紀錄，尚未 commit。
+- [x] 用驗證集選候選，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
+- [x] 採用門檻與保留集使用紀錄，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
 - [ ] 訂定案例紀錄格式，並接上 Trace Normalization 與 Evaluation。
 - [ ] 原版在訓練題全對時停止，並檢查 30% 失敗率的開始條件。
 - [ ] 從真實失敗案例選出第一個正式任務，重新訂定題數、門檻與費用配置。
@@ -81,9 +81,9 @@ Guan 同意[架構圖](../03-architecture/architecture.html)上的提案，並�
 
 **SDK 進度**
 
-- [x] 費用上限與執行限制，尚未 commit。
-- [x] 三個檢查點的白名單與反例測試，尚未 commit。
-- [x] 試跑用的真實模型 Agent、editor 與連結評分器，放在 SDK 的 `examples/notion_links/`，尚未 commit。
+- [x] 費用上限與執行限制，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
+- [x] 三個檢查點的白名單與反例測試，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
+- [x] 試跑用的真實模型 Agent、editor 與連結評分器，放在 SDK 的 `examples/notion_links/`，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
 
 ## 2026-12-25｜先定技術設計，以 Harness² 為主
 
