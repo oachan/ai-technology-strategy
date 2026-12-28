@@ -18,8 +18,10 @@
 
 - [x] 用驗證集選候選，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
 - [x] 採用門檻與保留集使用紀錄，已隨 [PR 5](https://github.com/oachan/agent-auto-tuning-sdk/pull/5) 合併。
-- [ ] 訂定案例紀錄格式，並接上 Trace Normalization 與 Evaluation。
-- [ ] 原版在訓練題全對時停止，並檢查 30% 失敗率的開始條件。
+- [x] 訂定[案例紀錄格式](https://github.com/oachan/agent-auto-tuning-sdk/blob/7dfa735b012e635997aeb18ce83c5731ef6e288a/docs/case-record.md)，已隨 [PR 6](https://github.com/oachan/agent-auto-tuning-sdk/pull/6) 合併。
+- [ ] 將案例紀錄接上 Trace Normalization 與 Evaluation。
+- [x] 登記採用門檻時，原版在訓練題全對就停止，已隨 [PR 6](https://github.com/oachan/agent-auto-tuning-sdk/pull/6) 合併。
+- [ ] 檢查 30% 失敗率的開始條件。
 - [ ] 從真實失敗案例選出第一個正式任務，重新訂定題數、門檻與費用配置。
 - [ ] 確認配對檢定、驗證集多對題數與每頁費用的門檻數值。
 
