@@ -27,6 +27,8 @@
 
 ## W1｜載入指定版本的經驗
 
+狀態為待合併。2026-12-29 已在 SDK [PR 9](https://github.com/oachan/agent-auto-tuning-sdk/pull/9) 實作，兩套引擎的離線測試通過。驗收第 6 項須在 macOS 驗證，尚未執行。
+
 **目的**　讓 [Auto-Tuning E001](../../agent-auto-tuning/05-experiments/001-lesson-transfer.md) 的 B、C 兩組只差在有沒有載入經驗。
 
 **設定**　設定檔新增選填欄位 `approved_lessons`，值為經驗檔路徑。省略代表關閉。
@@ -69,6 +71,8 @@
 | 同一 `lesson_id` 出現兩個版本，或 `revision_id` 重複 | 無法判斷使用哪一版 |
 | 已過 `expires_at` | 需要複核 |
 | `evidence_task_ids` 與驗證集或保留集重疊 | 會洩漏答案 |
+| 經驗檔放在 `project` 內 | 執行任務的 Agent 會讀到 |
+| 搭配 `history_only` | 這個模式只產生草稿，不會用到經驗 |
 
 任務 ID 比對只能擋下相同 ID。換了 ID 的相同題目仍要由審閱者檢查。
 
