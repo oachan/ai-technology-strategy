@@ -114,7 +114,7 @@ KP 從可信執行身分確認租戶與 Workspace，不採信提交內容自稱�
 - 經驗來自驗證集或保留集的案例時拒絕執行。
 - 每輪保存載入內容的快照與雜湊，結果分為已提供、已引用，不宣稱某條經驗造成改善。
 
-**可行性檢查**　2026-12-29 在 SDK [`378741c`](https://github.com/oachan/agent-auto-tuning-sdk/tree/378741ce4732ee46f9757d071389bf148410003b) 的暫存副本加上這個欄位，用內建帳務範例以 Harness² 離線執行。載入組的修改呼叫都收到指定版本（`k=1` 為 6 次，`k=2` 為 12 次），反思與選擇呼叫都沒有收到。未載入組全部沒有收到。原生經驗庫只有該輪自己的條目。正式實作在 SDK [PR 9](https://github.com/oachan/agent-auto-tuning-sdk/pull/9)，等待合併，WikiSkill 也已通過離線測試。editor 是寫死的規則，因此只證明接法可行，不證明經驗有用。
+**可行性檢查**　2026-12-29 在 SDK [`378741c`](https://github.com/oachan/agent-auto-tuning-sdk/tree/378741ce4732ee46f9757d071389bf148410003b) 的暫存副本加上這個欄位，用內建帳務範例以 Harness² 離線執行。載入組的修改呼叫都收到指定版本（`k=1` 為 6 次，`k=2` 為 12 次），反思與選擇呼叫都沒有收到。未載入組全部沒有收到。原生經驗庫只有該輪自己的條目。正式實作在 SDK [PR 9](https://github.com/oachan/agent-auto-tuning-sdk/pull/9)，2026-12-30 已合併，WikiSkill 也已通過離線測試。editor 是寫死的規則，因此只證明接法可行，不證明經驗有用。
 
 KP 正式接入前，核准的經驗先以檔案交付，由人指定。檔案只是一輪實驗的輸入，不記錄其他目標的採用狀態，也不取代 Registry。
 

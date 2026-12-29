@@ -48,6 +48,6 @@ Registry 由 KP 管理。首批提交管道為 KP、Auto-Tuning 與 Agent Evalua
 
 專案負責人要求開發與架構由 Claude 撰寫。據此依 E001 結果改寫[技術架構](../03-architecture/README.md)，並新增[開發規格](../07-development/README.md)。這項分工只記錄在本主題，其他主題的分工不變。
 
-**提案**　轉接程式放在各自的 SDK，不另建平台或共用套件。先做 W1，讓 Auto-Tuning 能載入指定版本的經驗並可關閉。W1 至 W4 都不必等 KP。接法已在暫存副本離線試過，結果見[架構](../03-architecture/README.md#交給-auto-tuning-的做法)。
+**提案**　轉接程式放在各自的 SDK，不另建平台或共用套件。先做 W1，讓 Auto-Tuning 能載入指定版本的經驗並可關閉，已於 2026-12-30 合併。W1 至 W4 都不必等 KP。接法已在暫存副本離線試過，結果見[架構](../03-architecture/README.md#交給-auto-tuning-的做法)。
 
 **重新評估條件**　W1 無法讓 B、C 兩組只差在經驗，或兩個以上的 SDK 出現重複的轉接程式碼。
