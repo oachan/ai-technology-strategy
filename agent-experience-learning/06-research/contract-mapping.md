@@ -2,7 +2,7 @@
 
 2026-12-28 執行，對應[研究計畫](../04-plan/README.md)第 1 步。這次只核對契約，沒有執行 E001，也不證明 Lesson 有用。
 
-**結論**　KLIP 0.1 能承載三個管道的主要內容，但目前沒有一個管道能直接接入。KP 樣本可原樣收件，但它是為單一範例手寫的轉換，KP 自己的經驗還沒有提交程式。Auto-Tuning 樣本要由人補上適用條件、限制、政策與來源後才能收件。Evaluation 的結果應走評估而非 Lesson，參考程式還沒有這個入口。E001 開跑前要先處理下方四個阻擋項目。
+**結論**　KLIP 0.1 能承載三個管道的主要內容，但目前沒有一個管道能直接接入。KP 樣本可原樣收件，但它是為單一範例手寫的轉換，KP 自己的經驗還沒有提交程式。Auto-Tuning 樣本要由人補上適用條件、限制、政策與來源後才能收件。Evaluation 的結果應走評估而非 Lesson，參考程式還沒有這個入口。E001 開跑前要先處理下方四個阻擋項目。2026-12-29 已在實驗副本補上並[通過 E001](../05-experiments/001-lifecycle.md#結果2026-12-29)，KP 本身尚未修改。
 
 ## 樣本
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | KP | [Harness² 轉換實驗的 `ledger-1`](https://github.com/sylcjl/kp/blob/f0c42d9a0ca32df492515e045956fa2c2c0fb224/docs/90-research/experiments/harness2-conversion/results/converted/ledger-1/submission.json) | 程式真的執行，任務與修改規則是固定範例 | 原始經驗來自 Harness²，KP 只是轉換與轉送。沒有找到 KP 自己的專家經驗樣本 |
 | Auto-Tuning | SDK [`7dfa735`](https://github.com/oachan/agent-auto-tuning-sdk/tree/7dfa735b012e635997aeb18ce83c5731ef6e288a) 內建帳務範例，以 Harness² 執行後用 `lesson export` 匯出的第一筆 | 同上 | editor 是寫死的規則。WikiSkill 的匯出未測 |
-| Agent Evaluation | SDK [PR 2](https://github.com/oachan/agent-behavior-evaluation-sdk/pull/2)（`30e2aea`，尚未合併）執行 E002 的逐條判定 | **模擬資料**，八個人工案例 | 任務是連結轉換，不是帳務。格式可能隨 PR 調整 |
+| Agent Evaluation | SDK [PR 2](https://github.com/oachan/agent-behavior-evaluation-sdk/pull/2)（`30e2aea`，2026-12-29 已合併）執行 E002 的逐條判定 | **模擬資料**，八個人工案例 | 任務是連結轉換，不是帳務。格式仍在首輪，之後可能調整 |
 
 三份樣本都不能當作真實成效證據。
 
