@@ -27,7 +27,7 @@
 
 ## W1｜載入指定版本的經驗
 
-狀態為已完成，2026-12-30 隨 SDK [PR 9](https://github.com/oachan/agent-auto-tuning-sdk/pull/9) 合併。兩套引擎的離線測試通過。驗收第 6 項須在 macOS 驗證，尚未執行。
+程式已於 2026-12-30 隨 SDK [PR 9](https://github.com/oachan/agent-auto-tuning-sdk/pull/9) 合併。兩套引擎的離線測試通過。驗收第 6 項須在 macOS 驗證，尚未執行。
 
 **目的**　讓 [Auto-Tuning E001](../../agent-auto-tuning/05-experiments/001-lesson-transfer.md) 的 B、C 兩組只差在有沒有載入經驗。
 
