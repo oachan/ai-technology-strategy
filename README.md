@@ -16,7 +16,7 @@
 
 | 主題 | 目前要決定的事 | 下一份證據 |
 | --- | --- | --- |
-| [Agent Auto-Tuning](agent-auto-tuning/README.md) | 以 Harness² 為主、第一版不改程式碼的技術設計 | [技術架構](agent-auto-tuning/03-architecture/README.md)已定案。收集真實失敗案例並選出任務後，進行受控對照 |
+| [Agent Auto-Tuning](agent-auto-tuning/README.md) · [專案進度](agent-auto-tuning/04-plan/roadmap.md) | 如何讓每輪調校的經驗提升後續任務能力 | 先做 [E004 軌跡萃取與泛化](agent-auto-tuning/05-experiments/004-trajectory-lessons.md) 的證據盤點，以 [E001](agent-auto-tuning/05-experiments/001-lesson-transfer.md) 驗證重用，再以 [E003](agent-auto-tuning/05-experiments/003-experience-compounding.md) 檢驗多輪累積的淨增益。成效待驗證 |
 | [Agent Behavior Evaluation](agent-behavior-evaluation/README.md) | 如何從 Trace 找出影響行為的變因，並累積可驗證的改善知識 | [E002 Notion 連結轉換四格案例](agent-behavior-evaluation/05-experiments/002-link-conversion-four-cases.md) |
 | [Agent Experience Learning](agent-experience-learning/README.md) | 如何讓可追溯的實際經驗改善下一輪任務能力 | [E001 跨來源接入與撤回](agent-experience-learning/05-experiments/001-lifecycle.md)已在實驗副本通過。[開發規格](agent-experience-learning/07-development/README.md)已備妥，Auto-Tuning 已能載入指定版本的經驗 |
 
