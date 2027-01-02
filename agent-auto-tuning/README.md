@@ -1,16 +1,14 @@
 # Agent Auto-Tuning 策略 Wiki
 
-**協作分工**　Codex 建立與維護 GitHub 母單，負責技術設計、實驗規劃及合併後驗收與結案。Claude Code 負責 SDK 開發、測試、打包、使用文件及 PR 建立、自審與修正。Guan 確認派工與合併。交接依 SDK 儲存庫的 `AGENTS.md` 與 `dual-agent-workflow` 執行。
+**[查看專案進度與 11 個里程碑](04-plan/roadmap.md)** · [研究決策](04-plan/README.md) · [實驗證據](05-experiments/README.md)
 
-讓 Agent 能自動調校，讓其他開發者能透過 SDK 使用這項能力，再把每輪調校中值得重用的經驗帶回後續任務。
+**目前優先研究**　[路線 C 與 D](05-experiments/004-trajectory-lessons.md) 從 Agent 執行與調校軌跡提煉 Lesson，檢驗成功、失敗與配對經驗能否改善新任務。詳見 [SDK #12](https://github.com/oachan/agent-auto-tuning-sdk/issues/12)。
 
-| 階段 | 目前進度 | 下一份證據 |
-| --- | --- | --- |
-| 1. 跑通自動調校 | Harness²、WikiSkill 已完成本機範例驗收，人工決定採用。後續以 Harness² 為主，WikiSkill 為額外擴充 | [技術架構](03-architecture/README.md)已定案。收集真實失敗案例並選出任務後，進行[真實任務的受控對照](06-research/README.md) |
-| 2. 讓開發者能獨立使用 SDK | 0.1.1 完成獨立 Agent 試用與離線驗證 | [E002 開發者試用](05-experiments/002-controlled-optimization.md) |
-| 3. 讓調校經驗提升後續能力 | 已能查詢與匯出原生 Lesson，跨輪收益待驗證 | [E001 經驗遷移](05-experiments/001-lesson-transfer.md) |
+**長期目標是經驗複利。** 今天調整一個 Skill 時，保留哪些做法有效、哪些失敗，以及適用條件。明天調整另一個 Skill 時，檢查這些經驗能否讓 Agent 完成更多任務、少犯同樣的錯，或用更少資源達到同等品質。
 
-**第二階段已交付本機試用包。** 離線輪詢案例在維持結果正確的條件下少了 6 次查詢。真人使用體驗與實際業務改善仍待實地試用。
+**[北極星指標](02-intent/README.md#北極星指標)｜每百題未見任務的經驗淨增益。** 在相同預算上限下，持續累積經驗比固定使用起始經驗，平均每百題多做對幾題？同時報告重大退化與達標成本。目前尚無實測值。
+
+三階段依序涵蓋自主調校、SDK 產品化與經驗複利。各階段可並行蒐集證據，驗收條件與最新狀態統一維護在[專案進度](04-plan/roadmap.md)。
 
 | 章節 | 要回答的問題 |
 | --- | --- |
